@@ -1,0 +1,17 @@
+dev:
+  url: "http://localhost:8080"
+  banco: "postgresql://localhost:5432/db_dev"
+  usuario: "qa_user"
+  senha: "qa_senha123"
+
+homolog:
+  url: "http://homolog.suaempresa.com.br"
+  banco: "postgresql://homolog-server:5432/db_homolog"
+  usuario: "qa_homolog"
+  senha: "qa_homolog123"
+
+prod:
+  url: "http://app.suaempresa.com.br"
+  banco: "postgresql://prod-server:5432/db_prod"
+  usuario: "qa_prod"
+  senha: "qa_prod123"

@@ -1,0 +1,492 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.0 (Python 3.14.3 on win32)" generated="2026-03-25T17:47:04.221589" rpa="false" schemaversion="5">
+<suite id="s1" name="Pericia" source="C:\dev\framework-qa\tests\pericia">
+<suite id="s1-s1" name="Pericia Inicial" source="C:\dev\framework-qa\tests\pericia\pericia_inicial.robot">
+<kw name="Autenticar Como Gestor" owner="keywords" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-03-25T17:47:04.463807" level="INFO">Opening browser 'chrome' to base url 'https://homolog.mihmo.com.br/login'.</msg>
+<arg>${URL_LOGIN}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-03-25T17:47:04.463576" elapsed="1.786602"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-03-25T17:47:06.250407" elapsed="0.033317"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${INPUT_USUARIO}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-03-25T17:47:06.283909" elapsed="0.018934"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-03-25T17:47:06.303271" level="INFO">Clicking element 'name=username'.</msg>
+<arg>${INPUT_USUARIO}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-25T17:47:06.303045" elapsed="0.048528"/>
+</kw>
+<kw name="Press Keys" owner="SeleniumLibrary">
+<msg time="2026-03-25T17:47:06.352135" level="INFO">Sending key(s) ('gestormihmo@mihmo.com.br',) to name=username element.</msg>
+<msg time="2026-03-25T17:47:06.698822" level="INFO">Sending keys gestormihmo@mihmo.com.br</msg>
+<arg>${INPUT_USUARIO}</arg>
+<arg>${USUARIO_GESTOR}</arg>
+<doc>Simulates the user pressing key(s) to an element or on the active browser.</doc>
+<status status="PASS" start="2026-03-25T17:47:06.351751" elapsed="0.435946"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-03-25T17:47:06.788060" level="INFO">Clicking element 'name=password'.</msg>
+<arg>${INPUT_SENHA}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-25T17:47:06.787868" elapsed="0.050692"/>
+</kw>
+<kw name="Press Keys" owner="SeleniumLibrary">
+<msg time="2026-03-25T17:47:06.839088" level="INFO">Sending key(s) ('mihmo123',) to name=password element.</msg>
+<msg time="2026-03-25T17:47:07.122705" level="INFO">Sending keys mihmo123</msg>
+<arg>${INPUT_SENHA}</arg>
+<arg>${SENHA_GESTOR}</arg>
+<doc>Simulates the user pressing key(s) to an element or on the active browser.</doc>
+<status status="PASS" start="2026-03-25T17:47:06.838733" elapsed="0.300864"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-03-25T17:47:07.139957" level="INFO">Clicking element 'xpath=//span[@class='po-button-label'][text()='Entrar']/ancestor::button'.</msg>
+<arg>${BTN_ENTRAR}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-25T17:47:07.139767" elapsed="0.054193"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${MSG_BOAS_VINDAS}</arg>
+<arg>${TIMEOUT_CARREGA}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-03-25T17:47:07.194156" elapsed="4.482669"/>
+</kw>
+<doc>Login com a conta do gestor (acesso à fila/clínica)</doc>
+<status status="PASS" start="2026-03-25T17:47:04.462906" elapsed="7.214039"/>
+</kw>
+<test id="s1-s1-t1" name="Criar Pericia Inicial Para Profissional Ativo" line="10">
+<kw name="Dado que existe um profissional ativo com empresa vinculada">
+<kw name="Criar Profissional Via API" owner="keywords">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-03-25T17:47:12.534623" level="INFO">[FACTORY] Profissional criado: Helena Mendes | Médico Trabalho</msg>
+<msg time="2026-03-25T17:47:12.534752" level="INFO">${resultado} = {'id': '4fd34402-9813-46a4-aa68-e5bb7a3607b7', 'nome': 'Helena Mendes', 'cpf': '201.539.467-25', 'crm': '82013-SP', 'cargo': 'Médico Trabalho', 'especialidade': '', 'email': 'elisa03@example.com', 'te...</msg>
+<var>${resultado}</var>
+<arg>__import__('massa.factory', fromlist=['criar_profissional']).criar_profissional(cargo='${cargo}', ativo=${ativo})</arg>
+<arg>modules=massa.factory</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-03-25T17:47:11.678913" elapsed="0.855868"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-03-25T17:47:12.535107" level="INFO">Profissional criado: {'id': '4fd34402-9813-46a4-aa68-e5bb7a3607b7', 'nome': 'Helena Mendes', 'cpf': '201.539.467-25', 'crm': '82013-SP', 'cargo': 'Médico Trabalho', 'especialidade': '', 'email': 'elisa03@example.com', 'telefone': '(081) 8882 7492', 'ativo': True, 'teste': True, 'criado_em': '2026-03-25T17:47:12.534582'}</msg>
+<arg>Profissional criado: ${resultado}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-03-25T17:47:12.534952" elapsed="0.000201"/>
+</kw>
+<return>
+<value>${resultado}</value>
+<status status="PASS" start="2026-03-25T17:47:12.535212" elapsed="0.000055"/>
+</return>
+<msg time="2026-03-25T17:47:12.535414" level="INFO">${prof} = {'id': '4fd34402-9813-46a4-aa68-e5bb7a3607b7', 'nome': 'Helena Mendes', 'cpf': '201.539.467-25', 'crm': '82013-SP', 'cargo': 'Médico Trabalho', 'especialidade': '', 'email': 'elisa03@example.com', 'te...</msg>
+<var>${prof}</var>
+<arg>cargo=Médico Trabalho</arg>
+<arg>ativo=True</arg>
+<doc>Cria profissional usando a factory Python</doc>
+<status status="PASS" start="2026-03-25T17:47:11.677864" elapsed="0.857576"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-03-25T17:47:12.535887" level="INFO">[FACTORY] Empresa criada: Pinto Souza - ME | CNPJ: 09.781.543/0001-68</msg>
+<msg time="2026-03-25T17:47:12.535957" level="INFO">${empresa} = {'id': '5d969f26-473d-411d-9754-1e61233d1111', 'nome': 'Pinto Souza - ME', 'cnpj': '09.781.543/0001-68', 'email': 'luigipeixoto@teixeira.br', 'telefone': '(021) 6263-6567', 'ativa': True, 'teste': Tru...</msg>
+<var>${empresa}</var>
+<arg>__import__('massa.factory', fromlist=['criar_empresa']).criar_empresa()</arg>
+<arg>modules=massa.factory</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-03-25T17:47:12.535554" elapsed="0.000427"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-03-25T17:47:12.536338" level="INFO">[FACTORY] Vínculo criado: profissional 4fd34402-9813-46a4-aa68-e5bb7a3607b7 → empresa 5d969f26-473d-411d-9754-1e61233d1111</msg>
+<arg>__import__('massa.factory', fromlist=['vincular_profissional_empresa']).vincular_profissional_empresa('${prof}[id]', '${empresa}[id]')</arg>
+<arg>modules=massa.factory</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-03-25T17:47:12.536086" elapsed="0.000292"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-03-25T17:47:12.538240" level="INFO">${PROF_ATIVO} = {'id': '4fd34402-9813-46a4-aa68-e5bb7a3607b7', 'nome': 'Helena Mendes', 'cpf': '201.539.467-25', 'crm': '82013-SP', 'cargo': 'Médico Trabalho', 'especialidade': '', 'email': 'elisa03@example.com', 'te...</msg>
+<arg>${PROF_ATIVO}</arg>
+<arg>${prof}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-03-25T17:47:12.536498" elapsed="0.001786"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-03-25T17:47:12.540122" level="INFO">${EMPRESA_ATIVA} = {'id': '5d969f26-473d-411d-9754-1e61233d1111', 'nome': 'Pinto Souza - ME', 'cnpj': '09.781.543/0001-68', 'email': 'luigipeixoto@teixeira.br', 'telefone': '(021) 6263-6567', 'ativa': True, 'teste': Tru...</msg>
+<arg>${EMPRESA_ATIVA}</arg>
+<arg>${empresa}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-03-25T17:47:12.538399" elapsed="0.001766"/>
+</kw>
+<status status="PASS" start="2026-03-25T17:47:11.677577" elapsed="0.862674"/>
+</kw>
+<kw name="Quando crio uma perícia do tipo &quot;Inicial&quot;" source_name="Quando crio uma perícia do tipo &quot;${tipo}&quot;">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-03-25T17:47:12.541131" level="INFO">Opening url 'https://homolog.mihmo.com.br/medical-expertise'</msg>
+<arg>${URL_PERICIA}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-03-25T17:47:12.541014" elapsed="5.916022"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-03-25T17:47:20.457422" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-03-25T17:47:18.457211" elapsed="2.000338"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-03-25T17:47:20.549473" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="debug_pericia_page.png"&gt;&lt;img src="debug_pericia_page.png" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>${OUTPUT_DIR}/debug_pericia_page.png</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-03-25T17:47:20.457753" elapsed="0.091806"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${BTN_NOVA_PERICIA}</arg>
+<arg>${TIMEOUT_CARREGA}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-03-25T17:47:20.549724" elapsed="0.013934"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-03-25T17:47:20.564020" level="INFO">Clicking element 'css=po-button[ng-reflect-label*='Perícia'] button'.</msg>
+<arg>${BTN_NOVA_PERICIA}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-25T17:47:20.563828" elapsed="0.106394"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${SELECT_MIHMADO}</arg>
+<arg>${TIMEOUT_CARREGA}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-03-25T17:47:20.670402" elapsed="0.013733"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-03-25T17:47:20.684581" level="INFO">Clicking element 'css=p-dropdown[formcontrolname='customerId'] .p-dropdown'.</msg>
+<arg>${SELECT_MIHMADO}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-25T17:47:20.684306" elapsed="0.052358"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${INPUT_BUSCA_MIHMADO}</arg>
+<arg>${TIMEOUT_CARREGA}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-03-25T17:47:20.736840" elapsed="0.221515"/>
+</kw>
+<kw name="Press Keys" owner="SeleniumLibrary">
+<msg time="2026-03-25T17:47:20.959027" level="INFO">Sending key(s) ('teste',) to css=.p-dropdown-panel input.p-dropdown-filter element.</msg>
+<msg time="2026-03-25T17:47:21.237684" level="INFO">Sending keys teste</msg>
+<arg>${INPUT_BUSCA_MIHMADO}</arg>
+<arg>teste</arg>
+<doc>Simulates the user pressing key(s) to an element or on the active browser.</doc>
+<status status="PASS" start="2026-03-25T17:47:20.958630" elapsed="0.306214"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css=.p-dropdown-panel .p-dropdown-item</arg>
+<arg>${TIMEOUT_CARREGA}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-03-25T17:47:21.265048" elapsed="1.861898"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-03-25T17:47:23.127360" level="INFO">Clicking element 'css=.p-dropdown-panel .p-dropdown-item'.</msg>
+<arg>css=.p-dropdown-panel .p-dropdown-item</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-25T17:47:23.127178" elapsed="0.056846"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>css=po-select[formcontrolname='type'] option[value='HealthCareLicense']</arg>
+<arg>${TIMEOUT_CARREGA}</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-03-25T17:47:23.184246" elapsed="0.429582"/>
+</kw>
+<kw name="Select From List By Value" owner="SeleniumLibrary">
+<msg time="2026-03-25T17:47:23.614173" level="INFO">Selecting options from selection list 'css=po-select[formcontrolname='type'] select' by value HealthCareLicense.</msg>
+<arg>css=po-select[formcontrolname='type'] select</arg>
+<arg>HealthCareLicense</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<status status="PASS" start="2026-03-25T17:47:23.614003" elapsed="0.127354"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-03-25T17:47:24.242178" level="INFO">Slept 500 milliseconds.</msg>
+<arg>0.5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-03-25T17:47:23.741542" elapsed="0.500936"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-03-25T17:47:24.243445" level="INFO">Clicking element 'css=po-datepicker[formcontrolname='startDate'] input.po-datepicker'.</msg>
+<arg>${INPUT_DATA_PERICIA}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-25T17:47:24.242924" elapsed="0.074871"/>
+</kw>
+<kw name="Press Keys" owner="SeleniumLibrary">
+<msg time="2026-03-25T17:47:24.318465" level="INFO">Sending key(s) ('CTRL+a', '01/01/2099') to css=po-datepicker[formcontrolname='startDate'] input.po-datepicker element.</msg>
+<msg time="2026-03-25T17:47:24.598723" level="INFO">Pressing special key CONTROL down.</msg>
+<msg time="2026-03-25T17:47:24.598782" level="INFO">Sending key a</msg>
+<msg time="2026-03-25T17:47:24.598813" level="INFO">Releasing special key CONTROL.</msg>
+<msg time="2026-03-25T17:47:24.608208" level="INFO">Sending keys 01/01/2099</msg>
+<arg>${INPUT_DATA_PERICIA}</arg>
+<arg>CTRL+a</arg>
+<arg>01/01/2099</arg>
+<doc>Simulates the user pressing key(s) to an element or on the active browser.</doc>
+<status status="PASS" start="2026-03-25T17:47:24.317981" elapsed="0.330699"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-03-25T17:47:24.649040" level="INFO">Clicking element 'css=po-number[formcontrolname='days'] input'.</msg>
+<arg>${INPUT_DIAS_PERICIA}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-25T17:47:24.648852" elapsed="0.051026"/>
+</kw>
+<kw name="Press Keys" owner="SeleniumLibrary">
+<msg time="2026-03-25T17:47:24.700784" level="INFO">Sending key(s) ('CTRL+a', '30') to css=po-number[formcontrolname='days'] input element.</msg>
+<msg time="2026-03-25T17:47:24.972442" level="INFO">Pressing special key CONTROL down.</msg>
+<msg time="2026-03-25T17:47:24.972499" level="INFO">Sending key a</msg>
+<msg time="2026-03-25T17:47:24.972528" level="INFO">Releasing special key CONTROL.</msg>
+<msg time="2026-03-25T17:47:24.980154" level="INFO">Sending keys 30</msg>
+<arg>${INPUT_DIAS_PERICIA}</arg>
+<arg>CTRL+a</arg>
+<arg>30</arg>
+<doc>Simulates the user pressing key(s) to an element or on the active browser.</doc>
+<status status="PASS" start="2026-03-25T17:47:24.700141" elapsed="0.290736"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-03-25T17:47:24.991312" level="INFO">Clicking element 'css=div.po-pull-right po-button button'.</msg>
+<arg>${BTN_SALVAR_PERICIA}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-25T17:47:24.991055" elapsed="0.053942"/>
+</kw>
+<kw name="Wait Until Page Does Not Contain Element" owner="SeleniumLibrary">
+<msg time="2026-03-25T17:48:25.200208" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-39.png"&gt;&lt;img src="selenium-screenshot-39.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-03-25T17:48:25.202056" level="FAIL">Element 'css=div.po-pull-right po-button button' did not disappear in 1 minute.</msg>
+<arg>${BTN_SALVAR_PERICIA}</arg>
+<arg>${TIMEOUT_CARREGA}</arg>
+<doc>Waits until the element ``locator`` disappears from the current page.</doc>
+<status status="FAIL" start="2026-03-25T17:47:25.045170" elapsed="60.165920">Element 'css=div.po-pull-right po-button button' did not disappear in 1 minute.</status>
+</kw>
+<status status="FAIL" start="2026-03-25T17:47:12.540768" elapsed="72.671012">Element 'css=div.po-pull-right po-button button' did not disappear in 1 minute.</status>
+</kw>
+<kw name="Então a perícia deve ser criada com sucesso">
+<status status="NOT RUN" start="2026-03-25T17:48:25.214383" elapsed="0.000080"/>
+</kw>
+<tag>inicial</tag>
+<tag>pericia</tag>
+<tag>smoke</tag>
+<status status="FAIL" start="2026-03-25T17:47:11.677056" elapsed="73.538031">Element 'css=div.po-pull-right po-button button' did not disappear in 1 minute.</status>
+</test>
+<test id="s1-s1-t2" name="Pericia Inicial Aparece Na Fila" line="16">
+<kw name="Dado que uma perícia inicial foi criada">
+<kw name="Dado que existe um profissional ativo com empresa vinculada">
+<kw name="Criar Profissional Via API" owner="keywords">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-03-25T17:48:25.220584" level="INFO">[FACTORY] Profissional criado: Esther Viana | Médico Trabalho</msg>
+<msg time="2026-03-25T17:48:25.220687" level="INFO">${resultado} = {'id': 'd5827c4a-2f7a-4d72-b4cb-bf311f5c2d74', 'nome': 'Esther Viana', 'cpf': '412.503.697-70', 'crm': '54795-SP', 'cargo': 'Médico Trabalho', 'especialidade': '', 'email': 'gomesnatalia@example.net',...</msg>
+<var>${resultado}</var>
+<arg>__import__('massa.factory', fromlist=['criar_profissional']).criar_profissional(cargo='${cargo}', ativo=${ativo})</arg>
+<arg>modules=massa.factory</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-03-25T17:48:25.219226" elapsed="0.001489"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-03-25T17:48:25.221015" level="INFO">Profissional criado: {'id': 'd5827c4a-2f7a-4d72-b4cb-bf311f5c2d74', 'nome': 'Esther Viana', 'cpf': '412.503.697-70', 'crm': '54795-SP', 'cargo': 'Médico Trabalho', 'especialidade': '', 'email': 'gomesnatalia@example.net', 'telefone': '+55 (081) 9345-3775', 'ativo': True, 'teste': True, 'criado_em': '2026-03-25T17:48:25.220505'}</msg>
+<arg>Profissional criado: ${resultado}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-03-25T17:48:25.220864" elapsed="0.000219"/>
+</kw>
+<return>
+<value>${resultado}</value>
+<status status="PASS" start="2026-03-25T17:48:25.221155" elapsed="0.000115"/>
+</return>
+<msg time="2026-03-25T17:48:25.221411" level="INFO">${prof} = {'id': 'd5827c4a-2f7a-4d72-b4cb-bf311f5c2d74', 'nome': 'Esther Viana', 'cpf': '412.503.697-70', 'crm': '54795-SP', 'cargo': 'Médico Trabalho', 'especialidade': '', 'email': 'gomesnatalia@example.net',...</msg>
+<var>${prof}</var>
+<arg>cargo=Médico Trabalho</arg>
+<arg>ativo=True</arg>
+<doc>Cria profissional usando a factory Python</doc>
+<status status="PASS" start="2026-03-25T17:48:25.217794" elapsed="0.003642"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-03-25T17:48:25.221980" level="INFO">[FACTORY] Empresa criada: da Cunha Ltda. | CNPJ: 20.815.397/0001-87</msg>
+<msg time="2026-03-25T17:48:25.222092" level="INFO">${empresa} = {'id': 'bda791c3-267b-41b9-aa35-684591a23622', 'nome': 'da Cunha Ltda.', 'cnpj': '20.815.397/0001-87', 'email': 'das-nevesraul@sales.com', 'telefone': '21 3776 0770', 'ativa': True, 'teste': True}</msg>
+<var>${empresa}</var>
+<arg>__import__('massa.factory', fromlist=['criar_empresa']).criar_empresa()</arg>
+<arg>modules=massa.factory</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-03-25T17:48:25.221547" elapsed="0.000585"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-03-25T17:48:25.222569" level="INFO">[FACTORY] Vínculo criado: profissional d5827c4a-2f7a-4d72-b4cb-bf311f5c2d74 → empresa bda791c3-267b-41b9-aa35-684591a23622</msg>
+<arg>__import__('massa.factory', fromlist=['vincular_profissional_empresa']).vincular_profissional_empresa('${prof}[id]', '${empresa}[id]')</arg>
+<arg>modules=massa.factory</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-03-25T17:48:25.222280" elapsed="0.000346"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-03-25T17:48:25.223026" level="INFO">${PROF_ATIVO} = {'id': 'd5827c4a-2f7a-4d72-b4cb-bf311f5c2d74', 'nome': 'Esther Viana', 'cpf': '412.503.697-70', 'crm': '54795-SP', 'cargo': 'Médico Trabalho', 'especialidade': '', 'email': 'gomesnatalia@example.net',...</msg>
+<arg>${PROF_ATIVO}</arg>
+<arg>${prof}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-03-25T17:48:25.222787" elapsed="0.000282"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-03-25T17:48:25.223347" level="INFO">${EMPRESA_ATIVA} = {'id': 'bda791c3-267b-41b9-aa35-684591a23622', 'nome': 'da Cunha Ltda.', 'cnpj': '20.815.397/0001-87', 'email': 'das-nevesraul@sales.com', 'telefone': '21 3776 0770', 'ativa': True, 'teste': True}</msg>
+<arg>${EMPRESA_ATIVA}</arg>
+<arg>${empresa}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-03-25T17:48:25.223176" elapsed="0.000208"/>
+</kw>
+<status status="PASS" start="2026-03-25T17:48:25.217485" elapsed="0.005963"/>
+</kw>
+<kw name="Quando crio uma perícia do tipo &quot;Inicial&quot;" source_name="Quando crio uma perícia do tipo &quot;${tipo}&quot;">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-03-25T17:48:25.224088" level="INFO">Opening url 'https://homolog.mihmo.com.br/medical-expertise'</msg>
+<arg>${URL_PERICIA}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-03-25T17:48:25.223919" elapsed="4.376984"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="FAIL" start="2026-03-25T17:48:29.601204" elapsed="1.275682">Execution terminated by signal</status>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<arg>${OUTPUT_DIR}/debug_pericia_page.png</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="NOT RUN" start="2026-03-25T17:48:30.877115" elapsed="0.000033"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${BTN_NOVA_PERICIA}</arg>
+<arg>${TIMEOUT_CARREGA}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="NOT RUN" start="2026-03-25T17:48:30.877269" elapsed="0.000024"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>${BTN_NOVA_PERICIA}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-25T17:48:30.877419" elapsed="0.000025"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${SELECT_MIHMADO}</arg>
+<arg>${TIMEOUT_CARREGA}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="NOT RUN" start="2026-03-25T17:48:30.877533" elapsed="0.000023"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>${SELECT_MIHMADO}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-25T17:48:30.877642" elapsed="0.000021"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${INPUT_BUSCA_MIHMADO}</arg>
+<arg>${TIMEOUT_CARREGA}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="NOT RUN" start="2026-03-25T17:48:30.877769" elapsed="0.000022"/>
+</kw>
+<kw name="Press Keys" owner="SeleniumLibrary">
+<arg>${INPUT_BUSCA_MIHMADO}</arg>
+<arg>teste</arg>
+<doc>Simulates the user pressing key(s) to an element or on the active browser.</doc>
+<status status="NOT RUN" start="2026-03-25T17:48:30.877908" elapsed="0.000023"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css=.p-dropdown-panel .p-dropdown-item</arg>
+<arg>${TIMEOUT_CARREGA}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="NOT RUN" start="2026-03-25T17:48:30.878081" elapsed="0.000024"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>css=.p-dropdown-panel .p-dropdown-item</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-25T17:48:30.878196" elapsed="0.000021"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>css=po-select[formcontrolname='type'] option[value='HealthCareLicense']</arg>
+<arg>${TIMEOUT_CARREGA}</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="NOT RUN" start="2026-03-25T17:48:30.878306" elapsed="0.000021"/>
+</kw>
+<kw name="Select From List By Value" owner="SeleniumLibrary">
+<arg>css=po-select[formcontrolname='type'] select</arg>
+<arg>HealthCareLicense</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<status status="NOT RUN" start="2026-03-25T17:48:30.878423" elapsed="0.000034"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<arg>0.5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" start="2026-03-25T17:48:30.878553" elapsed="0.000022"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>${INPUT_DATA_PERICIA}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-25T17:48:30.878661" elapsed="0.000021"/>
+</kw>
+<kw name="Press Keys" owner="SeleniumLibrary">
+<arg>${INPUT_DATA_PERICIA}</arg>
+<arg>CTRL+a</arg>
+<arg>01/01/2099</arg>
+<doc>Simulates the user pressing key(s) to an element or on the active browser.</doc>
+<status status="NOT RUN" start="2026-03-25T17:48:30.878769" elapsed="0.000020"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>${INPUT_DIAS_PERICIA}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-25T17:48:30.878874" elapsed="0.000020"/>
+</kw>
+<kw name="Press Keys" owner="SeleniumLibrary">
+<arg>${INPUT_DIAS_PERICIA}</arg>
+<arg>CTRL+a</arg>
+<arg>30</arg>
+<doc>Simulates the user pressing key(s) to an element or on the active browser.</doc>
+<status status="NOT RUN" start="2026-03-25T17:48:30.878979" elapsed="0.000020"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>${BTN_SALVAR_PERICIA}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-25T17:48:30.879083" elapsed="0.000020"/>
+</kw>
+<kw name="Wait Until Page Does Not Contain Element" owner="SeleniumLibrary">
+<arg>${BTN_SALVAR_PERICIA}</arg>
+<arg>${TIMEOUT_CARREGA}</arg>
+<doc>Waits until the element ``locator`` disappears from the current page.</doc>
+<status status="NOT RUN" start="2026-03-25T17:48:30.879205" elapsed="0.000025"/>
+</kw>
+<status status="FAIL" start="2026-03-25T17:48:25.223641" elapsed="5.655699">Execution terminated by signal</status>
+</kw>
+<status status="FAIL" start="2026-03-25T17:48:25.217112" elapsed="5.662302">Execution terminated by signal</status>
+</kw>
+<kw name="Quando acesso a fila de atendimento">
+<status status="NOT RUN" start="2026-03-25T17:48:30.879854" elapsed="0.000031"/>
+</kw>
+<kw name="Então a perícia deve aparecer na fila">
+<status status="NOT RUN" start="2026-03-25T17:48:30.880143" elapsed="0.000029"/>
+</kw>
+<tag>fila</tag>
+<tag>inicial</tag>
+<tag>pericia</tag>
+<status status="FAIL" start="2026-03-25T17:48:25.216471" elapsed="5.663994">Execution terminated by signal</status>
+</test>
+<test id="s1-s1-t3" name="Tentativa De Criar Pericia Duplicada Deve Falhar" line="22">
+<tag>inicial</tag>
+<tag>pericia</tag>
+<tag>regra-negocio</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-03-25T17:48:30.881163" elapsed="0.000428">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s1-t4" name="Pericia Inicial Com Empresa Inativa Deve Bloquear" line="28">
+<tag>inicial</tag>
+<tag>pericia</tag>
+<tag>regra-negocio</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-03-25T17:48:30.882392" elapsed="0.000332">Test execution stopped due to a fatal error.</status>
+</test>
+<kw name="Finalizar E Limpar" owner="keywords" type="TEARDOWN">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-03-25T17:48:30.937139" level="INFO">[CLEANER] Limpeza concluída. Total removido: 0 itens</msg>
+<arg>__import__('massa.cleaner', fromlist=['limpar_massa_teste']).limpar_massa_teste()</arg>
+<arg>modules=massa.cleaner</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-03-25T17:48:30.934317" elapsed="0.002898"/>
+</kw>
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<errors>
+<msg time="2026-03-25T17:48:33.008140" level="ERROR">Execution stopped by user.</msg>
+</errors>
+</robot>
